@@ -111,20 +111,25 @@ Keep a real heading around the image so the anchor still works:
 
 ## Particles
 
-`/api/particles` is a transparent animated SVG that keeps falling, rising or twinkling. Float two of them left and right of a centered title, with a different `seed` on each.
+`/api/particles` is a transparent animated SVG: falling, rising, wandering or bursting. Float two of them left and right of a centered title, with a different `seed` on each.
 
 <table>
   <tr>
-    <th>petals</th>
-    <th>snow</th>
-    <th>stars</th>
-    <th>embers</th>
+    <td align="center"><img src="assets/particles-petals.svg" alt="petals"><br><code>petals</code></td>
+    <td align="center"><img src="assets/particles-leaves.svg" alt="leaves"><br><code>leaves</code></td>
+    <td align="center"><img src="assets/particles-snow.svg" alt="snow"><br><code>snow</code></td>
+    <td align="center"><img src="assets/particles-rain.svg" alt="rain"><br><code>rain</code></td>
   </tr>
   <tr>
-    <td><img src="assets/particles-petals.svg" alt="petals"></td>
-    <td><img src="assets/particles-snow.svg" alt="snow"></td>
-    <td><img src="assets/particles-stars.svg" alt="stars"></td>
-    <td><img src="assets/particles-embers.svg" alt="embers"></td>
+    <td align="center"><img src="assets/particles-confetti.svg" alt="confetti"><br><code>confetti</code></td>
+    <td align="center"><img src="assets/particles-bubbles.svg" alt="bubbles"><br><code>bubbles</code></td>
+    <td align="center"><img src="assets/particles-hearts.svg" alt="hearts"><br><code>hearts</code></td>
+    <td align="center"><img src="assets/particles-embers.svg" alt="embers"><br><code>embers</code></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/particles-fireflies.svg" alt="fireflies"><br><code>fireflies</code></td>
+    <td align="center"><img src="assets/particles-stars.svg" alt="stars"><br><code>stars</code></td>
+    <td align="center"><img src="assets/particles-fireworks.svg" alt="fireworks"><br><code>fireworks</code></td>
   </tr>
 </table>
 
@@ -1265,7 +1270,7 @@ endsolid model
 |---|---|
 | `/api/banner` | The card, SVG or PNG |
 | `/api/heading` | Transparent lettering, SVG or PNG |
-| `/api/particles` | Animated transparent SVG |
+| `/api/particles` | Animated transparent SVG, 11 kinds |
 | `/api/stl` | ASCII STL, or a ready ```` ```stl ```` block with `format=markdown` |
 | `/api/options` | Themes, fonts and styles as JSON |
 | `/llms.txt` | Every parameter with examples, for agents |
@@ -1299,7 +1304,7 @@ endsolid model
 | Endpoint | Parameters |
 |---|---|
 | heading | `text` (required, up to 60), `theme` (sunset), `font` (poppins), `style` (glow), `colors`, `size` (56, 16-200), `width` and `align` (left, center, right) for a fixed canvas |
-| particles | `kind` (petals, snow, stars, embers), `colors` or `theme`, `width` (300), `height` (130), `count` (28, 1-150), `seed` |
+| particles | `kind` (petals, leaves, snow, rain, confetti, bubbles, hearts, embers, fireflies, stars, fireworks), `colors` or `theme`, `width` (300), `height` (130), `count` (per kind, 1-150), `seed` |
 | stl | `text` (A-Z, 0-9, space, `-` `.` `!`, up to 20), `depth` (2, 1-8), `layers`, `name`, `format=markdown` |
 
 Bad parameters come back as a red SVG with the reason and status 400.

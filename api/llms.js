@@ -43,7 +43,7 @@ Banner without text, as a decorative strip (DesignGuide style):
 
 ${base}/api/particles?kind=petals
 
-Transparent animated SVG of falling or twinkling particles (SVG only, PNG shows nothing). Float two of them left and right of a centered title:
+Transparent animated SVG of falling, rising, wandering or bursting particles (SVG only, PNG shows nothing). Float two of them left and right of a centered title:
 
     <img align="left" width="30%" height="130" src="${base}/api/particles?kind=petals"><img align="right" width="30%" height="130" src="${base}/api/particles?kind=petals&seed=2">
 
@@ -52,7 +52,7 @@ Transparent animated SVG of falling or twinkling particles (SVG only, PNG shows 
 | kind | petals | ${Object.keys(KINDS).join(', ')} |
 | colors | per kind | Hex list without #, or theme=NAME for a theme's text colors |
 | width, height | 300, 130 | |
-| count | 28 | 1-150 |
+| count | per kind | 1-150. Fireworks count bursts, not sparks |
 | seed | kind | Change it so the left and right images differ |
 
 ## Heading
