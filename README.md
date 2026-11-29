@@ -12,6 +12,8 @@
 
 </div>
 
+Built as the image backend of the [ultimate-java skill](https://github.com/maximjsx/ultimate-java-skill), whose agents read [llms.txt](https://art.maximjsx.com/llms.txt) and design READMEs with it. It works just as well on its own: every image is a plain URL.
+
 Every image on this page came out of the service. Text is turned into vector paths on the server, so it looks the same in every browser and needs no installed font. Images are SVG, or PNG with `format=png` for Modrinth, Hangar and SpigotMC.
 
 ```html
