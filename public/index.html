@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>readme-art</title>
+<style>
+  :root { color-scheme: dark; --bg: #0d0d12; --panel: #16161f; --line: #2a2a38; --text: #e8e8f0; --muted: #9a9ab0; --accent: #8b7bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { margin: 0 0 8px; }
+  h2 { margin: 56px 0 16px; font-size: 20px; }
+  p { color: var(--muted); margin: 0 0 16px; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0 16px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  input, select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; }
+  .preview { background: repeating-conic-gradient(#1a1a22 0 25%, #14141b 0 50%) 0 0 / 20px 20px; border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; place-items: center; min-height: 180px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13px; margin: 12px 0 0; }
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; margin-top: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .grid figure { margin: 0; }
+  .grid figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <img id="hero" alt="readme-art" width="1000">
+  <h1>readme-art</h1>
+  <p>Banners and section headings for GitHub READMEs, as SVG or PNG. Every image is a GET request. Agents: read <a href="/llms.txt">/llms.txt</a>.</p>
+
+  <h2>Build one</h2>
+  <div class="builder">
+    <label>Type <select id="kind"><option value="banner">Banner</option><option value="heading">Heading</option></select></label>
+    <label>Text <input id="text" value="MyPlugin"></label>
+    <label>Subtitle / tag <input id="extra" placeholder="banner only"></label>
+    <label>Theme <select id="theme"></select></label>
+    <label>Font <select id="font"></select></label>
+    <label>Style <select id="style"></select></label>
+  </div>
+  <div class="preview"><img id="preview" alt=""></div>
+  <pre id="snippet"></pre>
+  <button id="copy">Copy Markdown</button>
+
+  <h2>Themes</h2>
+  <div class="grid" id="themes"></div>
+
+  <h2>Fonts and styles</h2>
+  <div class="grid" id="fonts"></div>
+</main>
+<script type="module">
+  const origin = location.origin;
+  const options = await (await fetch('/api/options')).json();
+  const $ = id => document.getElementById(id);
+  const url = (kind, params) => `${origin}/api/${kind}?${new URLSearchParams(params)}`;
+
+  for (const [select, values, fallback] of [[$('theme'), Object.keys(options.themes), 'hologram'], [$('font'), options.fonts, 'bungee'], [$('style'), options.styles, '3d']]) {
+    select.innerHTML = values.map(value => `<option ${value === fallback ? 'selected' : ''}>${value}</option>`).join('');
+  }
+
+  function update() {
+    const kind = $('kind').value;
+    const params = kind === 'banner'
+      ? { title: $('text').value, theme: $('theme').value, font: $('font').value, style: $('style').value }
+      : { text: $('text').value, theme: $('theme').value, font: $('font').value, style: $('style').value };
+    if (kind === 'banner' && $('extra').value) {
+      params[$('extra').value.length <= 12 ? 'tag' : 'subtitle'] = $('extra').value;
+    }
+    const src = url(kind, params);
+    $('preview').src = src;
+    $('preview').alt = $('text').value;
+    $('snippet').textContent = kind === 'banner'
+      ? `<div align="center">\n  <img width="700" src="${src}" alt="${$('text').value}">\n</div>`
+      : `<h2><img height="48" src="${src}" alt="${$('text').value}"></h2>`;
+  }
+
+  for (const id of ['kind', 'text', 'extra', 'theme', 'font', 'style']) {
+    $(id).addEventListener('input', update);
+  }
+  $('copy').addEventListener('click', () => navigator.clipboard.writeText($('snippet').textContent));
+  update();
+
+  $('hero').src = url('banner', { title: 'readme-art', subtitle: 'Banners and headings for your README', theme: 'galaxy', font: 'bungee', animate: 'true' });
+  $('themes').innerHTML = Object.keys(options.themes)
+    .map(theme => `<figure><img loading="lazy" src="${url('banner', { title: theme, theme, height: 160, width: 520 })}" alt="${theme}"><figcaption>theme=${theme}</figcaption></figure>`)
+    .join('');
+  $('fonts').innerHTML = options.fonts.flatMap(font => options.styles.map(style => [font, style]))
+    .filter(([, style], i) => i % 2 === 0 || style === 'glow')
+    .map(([font, style], i) => `<figure><img loading="lazy" src="${url('heading', { text: 'Features', font, style, theme: Object.keys(options.themes)[i % 13] })}" alt="${font} ${style}"><figcaption>font=${font} style=${style}</figcaption></figure>`)
+    .join('');
+</script>
+</body>
+</html>
