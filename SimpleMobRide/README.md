@@ -2,13 +2,17 @@
 
 <img width="760" src="assets/banner.png" alt="Simple Mob Ride">
 
-**A drop-in Spigot plugin: right-click any mob and you sit on it.**<br>
-No commands, no config, no permissions to set up.
+**A drop-in Spigot plugin: right-click any mob and you sit on it.**
+
+No commands ✔ No config ✔ No permissions ✔
 
 [![Downloads](https://img.shields.io/spiget/downloads/105768?style=flat&color=d9884a&logo=spigotmc&logoColor=white)](https://www.spigotmc.org/resources/simple-mob-ride-1-8-1-19.105768/)
 [![Version](https://img.shields.io/spiget/version/105768?style=flat&color=d9884a&label=spigot)](https://www.spigotmc.org/resources/simple-mob-ride-1-8-1-19.105768/history)
 [![Minecraft](https://img.shields.io/badge/minecraft-1.8_--_1.19.2-7aa7e0?style=flat)](https://www.spigotmc.org/resources/simple-mob-ride-1-8-1-19.105768/)
 [![Discord](https://img.shields.io/discord/1026107521905217586?style=flat&color=7aa7e0&logo=discord&logoColor=white&label=discord)](https://discord.gg/3RMMk9dFme)
+
+<a href="https://www.spigotmc.org/resources/simple-mob-ride-1-8-1-19.105768/"><img height="52" src="https://art.maximjsx.com/api/button?text=Download&icon=download&look=solid&color=d9884a" alt="Download"></a>
+<a href="https://discord.gg/3RMMk9dFme"><img height="52" src="https://art.maximjsx.com/api/button?text=Discord&icon=chat&look=dark&color=d9884a" alt="Discord"></a>
 
 </div>
 

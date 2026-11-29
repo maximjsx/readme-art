@@ -4,12 +4,15 @@
 
 **A Spigot plugin that pops an animated number over an entity every time it takes damage or heals.**
 
+Packet-based ✔ Folia ✔ 1.19.4+ ✔
+
 [![Release](https://img.shields.io/github/v/release/maximjsx/FancyDamageIndicator?style=flat&color=ff4700&logo=github&logoColor=white)](https://github.com/maximjsx/FancyDamageIndicator/releases/latest)
 [![Java](https://img.shields.io/badge/Java-17-ff0070?style=flat&logo=openjdk&logoColor=white)](build.gradle)
-[![Folia](https://img.shields.io/badge/Folia-supported-7dff00?style=flat)](src/main/resources/plugin.yml)
 [![Discord](https://img.shields.io/badge/Discord-join-00d45c?style=flat&logo=discord&logoColor=white)](https://discord.gg/2UTkYj26B4)
 
-[Download](https://github.com/maximjsx/FancyDamageIndicator/releases/latest) | [Showcase video](https://www.youtube.com/watch?v=7XsK_TypFbU) | [BetterChatBubbles](https://www.spigotmc.org/resources/115811/)
+<a href="https://github.com/maximjsx/FancyDamageIndicator/releases/latest"><img height="48" src="assets/button-download.svg" alt="Download"></a>
+<a href="https://www.youtube.com/watch?v=7XsK_TypFbU"><img height="48" src="assets/button-showcase.svg" alt="Showcase video"></a>
+<a href="https://discord.gg/2UTkYj26B4"><img height="48" src="assets/button-discord.svg" alt="Discord"></a>
 
 </div>
 
@@ -19,12 +22,12 @@
 
 <h2><img height="40" src="assets/heading-features.svg" alt="Features"></h2>
 
-- **Damage and regen** in their own MiniMessage format: orange-to-pink for hits, green for heals by default. Show one, the other or both.
-- **Numbers or hearts**: `7` or `❤❤❤❤❤❤❤`, with the heart character of your choice.
-- **Scales with the hit**: bigger damage, bigger text (see [scaling](#scaling)).
-- **Filters**: players only, mobs only, or everything, plus a blacklist of entity types (armor stands are skipped by default).
-- **Packet-based bubbles** from BetterChatBubbles, with optional text shadow and pop sounds.
-- **Folia** supported since 1.1.3.
+- Damage, healing or both, each in its own MiniMessage format
+- `7` or `❤❤❤❤❤❤❤`, with any heart character
+- Bigger hits, bigger text ([scaling](#scaling))
+- Players, mobs or everything, minus a blacklist of entity types (armor stands by default)
+- Packet-based bubbles from BetterChatBubbles, optional text shadow and pop sounds
+- Folia since 1.1.3
 
 <h2><img height="40" src="assets/heading-install.svg" alt="Install"></h2>
 

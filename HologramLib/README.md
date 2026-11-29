@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="720" src="assets/banner.svg" alt="HologramLib">
+<img width="650" src="assets/banner.png" alt="HologramLib">
 
 **Packet-based holograms, leaderboards and animations for Paper and Folia, as a Java API and a standalone plugin.**
 
@@ -12,12 +12,12 @@ Packet-based ✔ Folia ✔ Versions 1.19.4 - 26.3 ✔
 [![SpigotMC](https://img.shields.io/spiget/downloads/111746?style=flat&color=5b8cff&label=spigotmc)](https://www.spigotmc.org/resources/111746/)
 [![Servers](https://img.shields.io/bstats/servers/19375?style=flat&color=22d3ee&label=servers)](https://bstats.org/plugin/bukkit/HologramAPI/19375)
 
-[![Wiki](https://img.shields.io/badge/wiki-guides-7b2ff7?style=flat&logo=github&logoColor=white)](https://github.com/maximjsx/HologramLib/wiki)
 [![Javadocs](https://img.shields.io/badge/javadocs-API-7b2ff7?style=flat&logo=openjdk&logoColor=white)](https://HologramLib.github.io/HologramLib/)
 [![Discord](https://img.shields.io/badge/discord-support-5b8cff?style=flat&logo=discord&logoColor=white)](https://discord.gg/2UTkYj26B4)
 [![License](https://img.shields.io/github/license/maximjsx/HologramLib?style=flat&color=22d3ee)](LICENSE)
 
-<a href="https://github.com/maximjsx/HologramLib/releases/latest"><img width="240" src="assets/download.svg" alt="Download HologramLib"></a>
+<a href="https://github.com/maximjsx/HologramLib/releases/latest"><img height="56" src="assets/download.svg" alt="Download HologramLib"></a>
+<a href="https://github.com/maximjsx/HologramLib/wiki"><img height="56" src="assets/wiki.svg" alt="Wiki"></a>
 
 [Installation](#installation) | [Usage](#usage) | [Commands](#commands) | [How it works](#how-it-works) | [Releases](#releases) | [Wiki](https://github.com/maximjsx/HologramLib/wiki)
 
@@ -51,9 +51,9 @@ HologramLib sends display entities to each player as packets, so nothing is plac
 On top of every type:
 
 - Text animations: typing, blink, moving gradient, shine, scramble, rainbow, reveal, cycle
-- Motions interpolated by the client, one packet per keyframe: spin, floating, bounce, pulse, stretch, swing, shake, jelly, pop in and out, or your own keyframes
-- Paths, page transitions (flip, turn, squash, pop, slide, flap, drop, spin) and a shatter effect
-- Attach to any entity, per-player visibility, view permissions and conditions
+- Motions the client interpolates: spin, floating, bounce, pulse, swing, jelly, pop or your own keyframes
+- Paths, page transitions and a shatter effect
+- Attach to entities, show per player or by permission
 - Click boxes with a cancellable `HologramInteractEvent`
 - ItemsAdder emojis, Folia scheduling built in
 

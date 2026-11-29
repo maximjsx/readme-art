@@ -4,14 +4,14 @@
 
 **Hats, backpacks, balloons, trails and emotes for Paper, drawn with packets for each viewer.**
 
-[![Modrinth downloads](https://img.shields.io/modrinth/dt/wardrobe-cosmetics?style=flat&logo=modrinth&logoColor=white&label=downloads&color=ff9a9e)](https://modrinth.com/plugin/wardrobe-cosmetics)
-[![Modrinth version](https://img.shields.io/modrinth/v/wardrobe-cosmetics?style=flat&logo=modrinth&logoColor=white&label=modrinth&color=ff9a9e)](https://modrinth.com/plugin/wardrobe-cosmetics)
-![bStats servers](https://img.shields.io/bstats/servers/26001?style=flat&label=servers&color=a18cd1)
-![bStats players](https://img.shields.io/bstats/players/26001?style=flat&label=players&color=a18cd1)
-[![JitPack](https://img.shields.io/jitpack/version/com.github.maximjsx/Wardrobe?style=flat&label=jitpack&color=a18cd1)](https://jitpack.io/#maximjsx/Wardrobe)
-[![License](https://img.shields.io/github/license/maximjsx/Wardrobe?style=flat&color=a18cd1)](LICENSE)
+Packet-based ✔ Paper and Folia ✔ 1.21.4 ✔
 
-[Download](https://modrinth.com/plugin/wardrobe-cosmetics) | [Releases](https://github.com/maximjsx/Wardrobe/releases) | [Developer API](#developer-api)
+![Version](https://img.shields.io/badge/version-2.4.0-ff9a9e?style=flat)
+![PacketEvents](https://img.shields.io/badge/PacketEvents-2.7.0%2B-a18cd1?style=flat)
+![License](https://img.shields.io/badge/license-GPL--3.0-a18cd1?style=flat)
+
+<a href="#installation"><img height="52" src="assets/btn-install.svg" alt="Install"></a>
+<a href="#developer-api"><img height="52" src="assets/btn-api.svg" alt="Developer API"></a>
 
 </div>
 
@@ -21,11 +21,11 @@ Players type `/wardrobe`, pick a cosmetic and watch it on a rotating preview man
 
 | Slot | What the viewer sees |
 |---|---|
-| **Hats** | An item on the player's head. |
-| **Backpacks** | An item display riding on the player, turning with the body yaw. |
-| **Balloons** | A mob or item on a lead, floating 2.5 blocks above the player and swaying with a spring motion. |
-| **Trails** | Particles behind the player while they move. |
-| **Emotes** | Short keyframed animations of item displays around the player. |
+| Hats | An item on the player's head |
+| Backpacks | An item display riding on the player, turning with the body yaw |
+| Balloons | A mob or item on a lead, floating 2.5 blocks above the player and swaying with a spring motion |
+| Trails | Particles behind the player while they move |
+| Emotes | Short keyframed animations of item displays around the player |
 
 The GUI has a page for each slot. Each cosmetic is unlocked by its own permission, `wardrobe.cosmetic.<id>`.
 
@@ -52,7 +52,7 @@ sequenceDiagram
 
 The 48 block view distance is configurable.
 
-<h2><img height="40" src="assets/heading-installation.svg" alt="Installation"></h2>
+<h2 id="installation"><img height="40" src="assets/heading-installation.svg" alt="Installation"></h2>
 
 | Server | 1.21.4 |
 |---|:---:|
@@ -62,7 +62,7 @@ The 48 block view distance is configurable.
 > [!IMPORTANT]
 > Wardrobe needs PacketEvents 2.7.0 or newer on the server.
 
-1. Download Wardrobe from [Modrinth](https://modrinth.com/plugin/wardrobe-cosmetics) and drop it into `plugins/` next to PacketEvents.
+1. Download Wardrobe from Modrinth and drop it into `plugins/` next to PacketEvents.
 2. Define your cosmetics in `cosmetics/*.yml` with the item model ids from your resource pack.
 3. Give players `wardrobe.use` and the `wardrobe.cosmetic.<id>` permissions for what they may wear.
 
@@ -123,16 +123,8 @@ Wardrobe.api().equip(player, CosmeticSlot.BALLOON, "red_balloon");
 | 2.0 | 2025-08-30 | Balloons, trails, the GUI |
 | 1.0 | 2025-02-14 | Hats and backpacks |
 
-Running on [frostmc](https://frostmc.net).
-
-<a href="https://github.com/maximjsx/Wardrobe/graphs/contributors"><img src="https://contrib.rocks/image?repo=maximjsx/Wardrobe" alt="Wardrobe contributors"></a>
+Running on frostmc.
 
 <div align="center">
-<sub>
-
-[Modrinth](https://modrinth.com/plugin/wardrobe-cosmetics) | [GitHub releases](https://github.com/maximjsx/Wardrobe/releases)
-
-GPL-3.0, by [maximjsx](https://github.com/maximjsx)
-
-</sub>
+<sub>GPL-3.0, by <a href="https://github.com/maximjsx">maximjsx</a></sub>
 </div>

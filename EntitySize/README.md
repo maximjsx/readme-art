@@ -2,7 +2,7 @@
 
 <img width="760" src="assets/banner.svg" alt="EntitySize">
 
-**Changes the size of players and mobs on Spigot, Paper and Folia, with a smooth transition and reach, speed and jump scaled to match.**
+**Makes players and mobs bigger or smaller, with a smooth transition and reach, speed and jump scaled to match.**
 
 <a href="https://github.com/maximjsx/EntitySize/releases/latest"><img src="https://img.shields.io/github/v/release/maximjsx/EntitySize?style=flat&color=e2559b&label=release" alt="Latest release"></a>
 <a href="https://github.com/maximjsx/EntitySize/releases"><img src="https://img.shields.io/github/downloads/maximjsx/EntitySize/total?style=flat&color=e2559b&logo=github&logoColor=white" alt="Downloads"></a>
@@ -10,21 +10,22 @@
 <a href="https://bstats.org/plugin/bukkit/EntitySize/21739"><img src="https://img.shields.io/bstats/players/21739?style=flat&color=8cc84b" alt="Players"></a>
 <img src="https://img.shields.io/badge/Minecraft-1.20.5%2B-8cc84b?style=flat" alt="Minecraft 1.20.5+">
 <a href="https://jitpack.io/#maximjsx/EntitySize"><img src="https://jitpack.io/v/maximjsx/EntitySize.svg" alt="JitPack"></a>
-<a href="https://discord.com/invite/4pA7VUeQs4"><img src="https://img.shields.io/badge/Discord-join-e2559b?style=flat&logo=discord&logoColor=white" alt="Discord"></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/maximjsx/EntitySize?style=flat&color=e2559b" alt="License"></a>
 
-<a href="https://github.com/maximjsx/EntitySize/releases/latest"><img width="300" src="assets/download.svg" alt="Download"></a>
+<a href="https://github.com/maximjsx/EntitySize/releases/latest"><img height="56" src="assets/download.svg" alt="Download"></a>
+<a href="https://discord.com/invite/4pA7VUeQs4"><img height="56" src="assets/discord.svg" alt="Discord"></a>
 
 <img width="600" src="https://imgur.com/yMuZdvu.gif" alt="A player shrinking and growing in a cherry grove">
 
 </div>
 
-- **Any target**: yourself, a player or `@a`, the mob you are looking at, every entity with a scoreboard tag, of an entity type, with a UUID, or within a radius.
-- **Transition**: the size changes over 30 ticks by default instead of jumping.
-- **Timed sizes**: add a duration in minutes and players go back to normal afterwards, also if they were offline at that moment (on their next join).
-- **Limits per permission**: `entitysize.sizelimit.min.0.5` and `entitysize.sizelimit.max.3` instead of the default 0.1 to 10.
-- **Matching attributes**: reach, movement speed, jump strength, step height and safe fall distance follow the size, each with its own multiplier.
-- **Translated** into English, German, Spanish, French, Russian and Chinese (`en_us`, `de_de`, `es_es`, `fr_fr`, `ru_ru`, `zh_cn`).
+- Resize yourself, a player, `@a` or the mob you are looking at
+- Whole groups by scoreboard tag, entity type, UUID or radius
+- A 30-tick transition instead of a jump
+- Timed sizes, reset for players even if they were offline at the time
+- Min and max size per permission
+- Reach, speed, jump, step height and fall distance scale along
+- English, German, Spanish, French, Russian and Chinese
 
 Needs Minecraft 1.20.5 or newer (the version that added the `generic.scale` attribute) and Java 21. The plugin sets the base value of these attributes, so it replaces whatever another plugin or `/attribute` set there.
 
