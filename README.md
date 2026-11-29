@@ -41,6 +41,21 @@ Every image on this page came out of the service. Text is turned into vector pat
   </tr>
 </table>
 
+Six built-in scenes, drawn in the colors of any theme:
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/scene-mountains.svg" alt="mountains"><br><code>scene=mountains&theme=sunset</code></td>
+    <td align="center"><img src="assets/scene-forest.svg" alt="forest"><br><code>scene=forest&theme=forest</code></td>
+    <td align="center"><img src="assets/scene-ocean.svg" alt="ocean"><br><code>scene=ocean&theme=peach</code></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/scene-night.svg" alt="night"><br><code>scene=night&theme=galaxy</code></td>
+    <td align="center"><img src="assets/scene-city.svg" alt="city"><br><code>scene=city&theme=neon</code></td>
+    <td align="center"><img src="assets/scene-dunes.svg" alt="dunes"><br><code>scene=dunes&theme=ember</code></td>
+  </tr>
+</table>
+
 Leave out the title and a scene becomes a decoration strip:
 
 <img width="100%" src="assets/strip.svg" alt="Mountain strip">
@@ -1303,7 +1318,7 @@ endsolid model
 | `style` | `3d` | 3d, glow, flat, outline |
 | `colors`, `background` | theme | Hex lists without `#` |
 | `bg`, `blur` | | Screenshot URL behind the title, and its blur in px |
-| `scene` | | `mountains` or a file from `scenes/` |
+| `scene` | | mountains, forest, ocean, night, city, dunes, or a file from `scenes/` |
 | `edge` | `round` | `round` or `soft` |
 | `animate` | `false` | Drifting background, SVG only |
 | `width`, `height` | 1000, 300 | 300-2000 and 120-800 |
