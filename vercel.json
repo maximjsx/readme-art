@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/llms.txt", "destination": "/api/llms" }
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "fonts/*.ttf",
+      "memory": 1024,
+      "maxDuration": 15
+    }
+  }
+}

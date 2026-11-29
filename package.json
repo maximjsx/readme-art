@@ -1,0 +1,18 @@
+{
+  "name": "readme-art",
+  "version": "0.1.0",
+  "description": "Banners and headings for GitHub READMEs, rendered as SVG or PNG",
+  "scripts": {
+    "dev": "node dev.js"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^1.3.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
