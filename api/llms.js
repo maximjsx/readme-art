@@ -60,7 +60,7 @@ Transparent animated SVG of falling, rising, wandering or bursting particles (SV
 
 ${base}/api/button?text=Download&theme=hologram
 
-A glossy pill for download and link buttons, styled apart from the banner. Wrap it in a link:
+A pill in one accent color for download and link buttons, styled apart from the banner. Wrap it in a link:
 
     <a href="https://github.com/OWNER/REPO/releases/latest"><img height="56" src="${base}/api/button?text=Download&theme=hologram" alt="Download"></a>
 
@@ -68,8 +68,9 @@ A glossy pill for download and link buttons, styled apart from the banner. Wrap 
 |---|---|---|
 | text | Download | Up to 30 characters |
 | icon | download for "Download...", else none | ${Object.keys(ICONS).join(', ')} |
-| look | solid | ${Object.keys(LOOKS).join(', ')}. solid is a gradient pill with dark text, dark is a dark pill with a gradient border, outline is only the border (dark pages only) |
-| theme, colors, background | hologram | As for the banner |
+| look | solid | ${Object.keys(LOOKS).join(', ')}. solid is one color with auto-contrast text, dark is a dark pill with an accent border, outline is only the border (dark pages only), gradient is the multi-color theme gradient (rarely right) |
+| color | theme | The accent as one hex without #, e.g. color=e2539e. Take it from the project palette |
+| theme | hologram | Picks the accent and the dark base when color is not set |
 | height | 64 | 32-160 |
 | radius | pill | 0-80 for squarer corners |
 | animate | false | A light sweep every 4 s (SVG only) |

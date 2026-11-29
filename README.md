@@ -135,7 +135,7 @@ Keep a real heading around the image so the anchor still works:
 
 ## Buttons
 
-`/api/button` is a glossy pill for download and link buttons, made to stand apart from the banner. Three looks, nine icons (download, docs, play, chat, star, heart, code, arrow, box):
+`/api/button` is a pill in one accent color (`color=e2539e`) for download and link buttons, made to stand apart from the banner. Three looks, nine icons (download, docs, play, chat, star, heart, code, arrow, box):
 
 <p>
   <img height="56" src="assets/button-solid.svg" alt="Download">

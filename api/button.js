@@ -8,11 +8,13 @@ export default handle(query => {
   if (!label) {
     throw new BadRequest('text must not be empty');
   }
+  const theme = resolveTheme(choice(query.theme, THEMES, 'hologram'), colors(query.colors), colors(query.background));
   return renderButton({
     text: label,
     icon: choice(query.icon, ICONS, label.toLowerCase().startsWith('download') ? 'download' : 'none'),
     look: choice(query.look, LOOKS, 'solid'),
-    theme: resolveTheme(choice(query.theme, THEMES, 'hologram'), colors(query.colors), colors(query.background)),
+    theme,
+    accent: colors(query.color)?.[0] ?? theme.text[1] ?? theme.text[0],
     height: number(query.height, 64, 32, 160),
     radius: query.radius === undefined ? undefined : number(query.radius, 0, 0, 80),
     animate: flag(query.animate),
