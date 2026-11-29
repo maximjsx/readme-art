@@ -1,5 +1,6 @@
 import { FONTS } from '../lib/fonts.js';
 import { STYLES } from '../lib/lettering.js';
+import { ICONS, LOOKS } from '../lib/button.js';
 import { KINDS } from '../lib/particles.js';
 import { sceneNames } from '../lib/scenes.js';
 import { THEMES } from '../lib/themes.js';
@@ -54,6 +55,26 @@ Transparent animated SVG of falling, rising, wandering or bursting particles (SV
 | width, height | 300, 130 | |
 | count | per kind | 1-150. Fireworks count bursts, not sparks |
 | seed | kind | Change it so the left and right images differ |
+
+## Button
+
+${base}/api/button?text=Download&theme=hologram
+
+A glossy pill for download and link buttons, styled apart from the banner. Wrap it in a link:
+
+    <a href="https://github.com/OWNER/REPO/releases/latest"><img height="56" src="${base}/api/button?text=Download&theme=hologram" alt="Download"></a>
+
+| Parameter | Default | Notes |
+|---|---|---|
+| text | Download | Up to 30 characters |
+| icon | download for "Download...", else none | ${Object.keys(ICONS).join(', ')} |
+| look | solid | ${Object.keys(LOOKS).join(', ')}. solid is a gradient pill with dark text, dark is a dark pill with a gradient border, outline is only the border (dark pages only) |
+| theme, colors, background | hologram | As for the banner |
+| height | 64 | 32-160 |
+| radius | pill | 0-80 for squarer corners |
+| animate | false | A light sweep every 4 s (SVG only) |
+
+Two or three buttons in a row work as a call to action: Download (solid), Docs (dark), Discord (dark).
 
 ## Heading
 

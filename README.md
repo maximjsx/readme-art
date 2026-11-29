@@ -1,7 +1,7 @@
 <div align="center">
   <img width="760" src="assets/hero.svg" alt="readme-art">
 
-**Banners, headings, particles and 3D models for GitHub READMEs, one GET request each.**
+**Banners, headings, buttons, particles and 3D models for GitHub READMEs, one GET request each.**
 
 [![License](https://img.shields.io/github/license/maximjsx/readme-art?style=flat&color=7209b7)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/maximjsx/readme-art?style=flat&color=4361ee)](https://github.com/maximjsx/readme-art/commits)
@@ -132,6 +132,20 @@ Keep a real heading around the image so the anchor still works:
     <td align="center"><img src="assets/particles-fireworks.svg" alt="fireworks"><br><code>fireworks</code></td>
   </tr>
 </table>
+
+## Buttons
+
+`/api/button` is a glossy pill for download and link buttons, made to stand apart from the banner. Three looks, nine icons (download, docs, play, chat, star, heart, code, arrow, box):
+
+<p>
+  <img height="56" src="assets/button-solid.svg" alt="Download">
+  <img height="56" src="assets/button-dark.svg" alt="Documentation">
+  <img height="56" src="assets/button-outline.svg" alt="Discord">
+</p>
+
+```html
+<a href="https://github.com/OWNER/REPO/releases/latest"><img height="56" src="https://art.maximjsx.com/api/button?text=Download&theme=hologram" alt="Download"></a>
+```
 
 ## 3D models
 
@@ -1270,6 +1284,7 @@ endsolid model
 |---|---|
 | `/api/banner` | The card, SVG or PNG |
 | `/api/heading` | Transparent lettering, SVG or PNG |
+| `/api/button` | Download and link buttons, SVG or PNG |
 | `/api/particles` | Animated transparent SVG, 11 kinds |
 | `/api/stl` | ASCII STL, or a ready ```` ```stl ```` block with `format=markdown` |
 | `/api/options` | Themes, fonts and styles as JSON |
