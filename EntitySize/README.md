@@ -1,4 +1,4 @@
-nd po<div align="center">
+<div align="center">
 
 <img width="760" src="assets/banner.svg" alt="EntitySize">
 
