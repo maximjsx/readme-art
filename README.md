@@ -1,30 +1,1326 @@
 <div align="center">
-  <img width="700" src="assets/banner.svg" alt="readme-art">
+  <img width="760" src="assets/hero.svg" alt="readme-art">
+
+**Banners, headings, particles and 3D models for GitHub READMEs, one GET request each.**
+
+[![License](https://img.shields.io/github/license/maximjsx/readme-art?style=flat&color=7209b7)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/maximjsx/readme-art?style=flat&color=4361ee)](https://github.com/maximjsx/readme-art/commits)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-f72585?style=flat&logo=nodedotjs&logoColor=white)](package.json)
+[![Vercel](https://img.shields.io/badge/runs_on-Vercel-3a0ca3?style=flat&logo=vercel&logoColor=white)](https://art.maximjsx.com)
+
+[Builder](https://art.maximjsx.com) | [llms.txt](https://art.maximjsx.com/llms.txt) | [Options JSON](https://art.maximjsx.com/api/options)
+
 </div>
 
-Banners, section headings and 3D models for GitHub READMEs. Every image is one GET request and comes back as SVG, or PNG with `format=png`. Text is turned into vector paths on the server, so it looks the same in every browser.
+Every image on this page came out of the service. Text is turned into vector paths on the server, so it looks the same in every browser and needs no installed font. Images are SVG, or PNG with `format=png` for Modrinth, Hangar and SpigotMC.
 
-```markdown
+```html
 <div align="center">
-  <img width="700" src="https://art.maximjsx.com/api/banner?title=HologramLib&tag=%3C%20LIB%20%3E&font=pixel" alt="HologramLib">
+  <img width="700" src="https://art.maximjsx.com/api/banner?title=MyPlugin&theme=ocean" alt="MyPlugin">
 </div>
-
-<h2><img height="48" src="https://art.maximjsx.com/api/heading?text=Features&theme=sunset" alt="Features"></h2>
 ```
 
-The root page has a builder with live previews. Agents read `/llms.txt`, which lists every parameter with examples.
+## Banners
+
+`/api/banner` draws a rounded card with a blurred gradient, a scene or a screenshot behind the project name. The one at the top is `theme=galaxy&font=righteous&style=glow&animate=true`; open it on its own and the background drifts.
+
+<table>
+  <tr>
+    <th>A tag in a pixel font</th>
+    <th>A scene with soft edges</th>
+  </tr>
+  <tr>
+    <td><img src="assets/pixel.svg" alt="HologramLib banner"></td>
+    <td><img src="assets/scene.svg" alt="Sundown banner"></td>
+  </tr>
+  <tr>
+    <td><code>title=HologramLib&tag=%3C%20LIB%20%3E&font=pixel</code></td>
+    <td><code>title=Sundown&scene=mountains&theme=sunset&edge=soft</code></td>
+  </tr>
+</table>
+
+Leave out the title and a scene becomes a decoration strip:
+
+<img width="100%" src="assets/strip.svg" alt="Mountain strip">
+
+<sub><code>scene=mountains&theme=ice&edge=soft&height=200</code></sub>
+
+`bg=<url>` puts a real screenshot (PNG or JPG under 4 MB) behind the title instead, blurred by `blur`. Images dropped into [`scenes/`](scenes) become `scene=` values.
+
+### Thirteen themes
+
+<table>
+  <tr>
+    <td><img src="assets/theme-hologram.svg" alt="hologram"></td>
+    <td><img src="assets/theme-sunset.svg" alt="sunset"></td>
+    <td><img src="assets/theme-ocean.svg" alt="ocean"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/theme-forest.svg" alt="forest"></td>
+    <td><img src="assets/theme-grass.svg" alt="grass"></td>
+    <td><img src="assets/theme-candy.svg" alt="candy"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/theme-ember.svg" alt="ember"></td>
+    <td><img src="assets/theme-galaxy.svg" alt="galaxy"></td>
+    <td><img src="assets/theme-mint.svg" alt="mint"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/theme-neon.svg" alt="neon"></td>
+    <td><img src="assets/theme-peach.svg" alt="peach"></td>
+    <td><img src="assets/theme-ice.svg" alt="ice"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/theme-mono.svg" alt="mono"></td>
+    <td colspan="2">Or your own: <code>colors=ff5f6d,ffc371</code> for the text gradient, <code>background=1a0b2e,7b2ff7,f107a3</code> for the base and the blobs.</td>
+  </tr>
+</table>
+
+## Headings
+
+`/api/heading` is transparent lettering for section titles, in the same themes. Four styles:
+
+<p>
+  <img height="64" src="assets/style-3d.svg" alt="3d">&nbsp;&nbsp;
+  <img height="64" src="assets/style-glow.svg" alt="glow">&nbsp;&nbsp;
+  <img height="64" src="assets/style-flat.svg" alt="flat">&nbsp;&nbsp;
+  <img height="64" src="assets/style-outline.svg" alt="outline">
+</p>
+
+Eight fonts, all from Google Fonts:
+
+<p>
+  <img height="44" src="assets/font-pixel.svg" alt="pixel">&nbsp;&nbsp;
+  <img height="44" src="assets/font-silkscreen.svg" alt="silkscreen">&nbsp;&nbsp;
+  <img height="44" src="assets/font-bungee.svg" alt="bungee">&nbsp;&nbsp;
+  <img height="44" src="assets/font-poppins.svg" alt="poppins">
+  <br>
+  <img height="44" src="assets/font-lilita.svg" alt="lilita">&nbsp;&nbsp;
+  <img height="44" src="assets/font-righteous.svg" alt="righteous">&nbsp;&nbsp;
+  <img height="44" src="assets/font-mono.svg" alt="mono">&nbsp;&nbsp;
+  <img height="44" src="assets/font-rubik.svg" alt="rubik">
+</p>
+
+Keep a real heading around the image so the anchor still works:
+
+```html
+<h2><img height="48" src="https://art.maximjsx.com/api/heading?text=Features&theme=candy&font=bungee&style=3d" alt="Features"></h2>
+```
+
+## Particles
+
+`/api/particles` is a transparent animated SVG that keeps falling, rising or twinkling. Float two of them left and right of a centered title, with a different `seed` on each.
+
+<table>
+  <tr>
+    <th>petals</th>
+    <th>snow</th>
+    <th>stars</th>
+    <th>embers</th>
+  </tr>
+  <tr>
+    <td><img src="assets/particles-petals.svg" alt="petals"></td>
+    <td><img src="assets/particles-snow.svg" alt="snow"></td>
+    <td><img src="assets/particles-stars.svg" alt="stars"></td>
+    <td><img src="assets/particles-embers.svg" alt="embers"></td>
+  </tr>
+</table>
+
+## 3D models
+
+GitHub shows an ```` ```stl ```` block as a model you can turn and zoom. `/api/stl?text=ART&format=markdown` builds one out of blocks and returns the whole block to paste. This is that response:
+
+```stl
+solid model
+facet normal -1 0 0
+outer loop
+vertex 0 0 2
+vertex 0 6 2
+vertex 0 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 0 0 2
+vertex 0 6 0
+vertex 0 0 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 1 0 0
+vertex 1 3 0
+vertex 1 3 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 1 0 0
+vertex 1 3 2
+vertex 1 0 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 1 4 0
+vertex 1 6 0
+vertex 1 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 1 4 0
+vertex 1 6 2
+vertex 1 4 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 1 6 2
+vertex 1 7 2
+vertex 1 7 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 1 6 2
+vertex 1 7 0
+vertex 1 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 4 0 2
+vertex 4 3 2
+vertex 4 3 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 4 0 2
+vertex 4 3 0
+vertex 4 0 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 4 4 2
+vertex 4 6 2
+vertex 4 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 4 4 2
+vertex 4 6 0
+vertex 4 4 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 4 6 0
+vertex 4 7 0
+vertex 4 7 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 4 6 0
+vertex 4 7 2
+vertex 4 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 5 0 0
+vertex 5 6 0
+vertex 5 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 5 0 0
+vertex 5 6 2
+vertex 5 0 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 6 0 2
+vertex 6 7 2
+vertex 6 7 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 6 0 2
+vertex 6 7 0
+vertex 6 0 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 7 0 0
+vertex 7 3 0
+vertex 7 3 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 7 0 0
+vertex 7 3 2
+vertex 7 0 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 7 4 0
+vertex 7 6 0
+vertex 7 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 7 4 0
+vertex 7 6 2
+vertex 7 4 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 8 2 2
+vertex 8 3 2
+vertex 8 3 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 8 2 2
+vertex 8 3 0
+vertex 8 2 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 9 1 2
+vertex 9 2 2
+vertex 9 2 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 9 1 2
+vertex 9 2 0
+vertex 9 1 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 9 2 0
+vertex 9 3 0
+vertex 9 3 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 9 2 0
+vertex 9 3 2
+vertex 9 2 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 10 0 2
+vertex 10 1 2
+vertex 10 1 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 10 0 2
+vertex 10 1 0
+vertex 10 0 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 1 0
+vertex 10 2 0
+vertex 10 2 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 1 0
+vertex 10 2 2
+vertex 10 1 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 3 0
+vertex 10 4 0
+vertex 10 4 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 3 0
+vertex 10 4 2
+vertex 10 3 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 10 4 2
+vertex 10 6 2
+vertex 10 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 10 4 2
+vertex 10 6 0
+vertex 10 4 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 6 0
+vertex 10 7 0
+vertex 10 7 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 10 6 0
+vertex 10 7 2
+vertex 10 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 11 0 0
+vertex 11 1 0
+vertex 11 1 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 11 0 0
+vertex 11 1 2
+vertex 11 0 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 11 4 0
+vertex 11 6 0
+vertex 11 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 11 4 0
+vertex 11 6 2
+vertex 11 4 2
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 12 6 2
+vertex 12 7 2
+vertex 12 7 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 12 6 2
+vertex 12 7 0
+vertex 12 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 14 0 2
+vertex 14 6 2
+vertex 14 6 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 14 0 2
+vertex 14 6 0
+vertex 14 0 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 15 0 0
+vertex 15 6 0
+vertex 15 6 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 15 0 0
+vertex 15 6 2
+vertex 15 0 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 17 6 0
+vertex 17 7 0
+vertex 17 7 2
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 17 6 0
+vertex 17 7 2
+vertex 17 6 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 1 0 0
+vertex 1 0 2
+vertex 0 0 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 1 0 0
+vertex 0 0 2
+vertex 0 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 5 0 0
+vertex 5 0 2
+vertex 4 0 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 5 0 0
+vertex 4 0 2
+vertex 4 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 7 0 0
+vertex 7 0 2
+vertex 6 0 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 7 0 0
+vertex 6 0 2
+vertex 6 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 11 0 0
+vertex 11 0 2
+vertex 10 0 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 11 0 0
+vertex 10 0 2
+vertex 10 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 15 0 0
+vertex 15 0 2
+vertex 14 0 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 15 0 0
+vertex 14 0 2
+vertex 14 0 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 1 0
+vertex 10 1 2
+vertex 9 1 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 1 0
+vertex 9 1 2
+vertex 9 1 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 10 1 0
+vertex 10 1 2
+vertex 11 1 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 10 1 0
+vertex 11 1 2
+vertex 11 1 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 9 2 0
+vertex 9 2 2
+vertex 8 2 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 9 2 0
+vertex 8 2 2
+vertex 8 2 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 9 2 0
+vertex 9 2 2
+vertex 10 2 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 9 2 0
+vertex 10 2 2
+vertex 10 2 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 4 3 0
+vertex 4 3 2
+vertex 1 3 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 4 3 0
+vertex 1 3 2
+vertex 1 3 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 8 3 0
+vertex 8 3 2
+vertex 7 3 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 8 3 0
+vertex 7 3 2
+vertex 7 3 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 3 0
+vertex 10 3 2
+vertex 9 3 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 3 0
+vertex 9 3 2
+vertex 9 3 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 1 4 0
+vertex 1 4 2
+vertex 4 4 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 1 4 0
+vertex 4 4 2
+vertex 4 4 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 7 4 0
+vertex 7 4 2
+vertex 10 4 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 7 4 0
+vertex 10 4 2
+vertex 10 4 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 11 4 0
+vertex 11 4 2
+vertex 10 4 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 11 4 0
+vertex 10 4 2
+vertex 10 4 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 0 6 0
+vertex 0 6 2
+vertex 1 6 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 0 6 0
+vertex 1 6 2
+vertex 1 6 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 4 6 0
+vertex 4 6 2
+vertex 1 6 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 4 6 0
+vertex 1 6 2
+vertex 1 6 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 4 6 0
+vertex 4 6 2
+vertex 5 6 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 4 6 0
+vertex 5 6 2
+vertex 5 6 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 6 0
+vertex 10 6 2
+vertex 7 6 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 10 6 0
+vertex 7 6 2
+vertex 7 6 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 10 6 0
+vertex 10 6 2
+vertex 11 6 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 10 6 0
+vertex 11 6 2
+vertex 11 6 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 14 6 0
+vertex 14 6 2
+vertex 12 6 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 14 6 0
+vertex 12 6 2
+vertex 12 6 0
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 17 6 0
+vertex 17 6 2
+vertex 15 6 2
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 17 6 0
+vertex 15 6 2
+vertex 15 6 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 1 7 0
+vertex 1 7 2
+vertex 4 7 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 1 7 0
+vertex 4 7 2
+vertex 4 7 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 6 7 0
+vertex 6 7 2
+vertex 10 7 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 6 7 0
+vertex 10 7 2
+vertex 10 7 0
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 12 7 0
+vertex 12 7 2
+vertex 17 7 2
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 12 7 0
+vertex 17 7 2
+vertex 17 7 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 0 6 0
+vertex 1 6 0
+vertex 1 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 0 6 0
+vertex 1 0 0
+vertex 0 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 4 6 0
+vertex 5 6 0
+vertex 5 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 4 6 0
+vertex 5 0 0
+vertex 4 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 6 7 0
+vertex 7 7 0
+vertex 7 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 6 7 0
+vertex 7 0 0
+vertex 6 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 10 1 0
+vertex 11 1 0
+vertex 11 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 10 1 0
+vertex 11 0 0
+vertex 10 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 14 7 0
+vertex 15 7 0
+vertex 15 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 14 7 0
+vertex 15 0 0
+vertex 14 0 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 9 2 0
+vertex 10 2 0
+vertex 10 1 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 9 2 0
+vertex 10 1 0
+vertex 9 1 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 8 4 0
+vertex 9 4 0
+vertex 9 2 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 8 4 0
+vertex 9 2 0
+vertex 8 2 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 1 4 0
+vertex 4 4 0
+vertex 4 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 1 4 0
+vertex 4 3 0
+vertex 1 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 7 4 0
+vertex 8 4 0
+vertex 8 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 7 4 0
+vertex 8 3 0
+vertex 7 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 9 4 0
+vertex 10 4 0
+vertex 10 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 9 4 0
+vertex 10 3 0
+vertex 9 3 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 10 6 0
+vertex 11 6 0
+vertex 11 4 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 10 6 0
+vertex 11 4 0
+vertex 10 4 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 1 7 0
+vertex 4 7 0
+vertex 4 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 1 7 0
+vertex 4 6 0
+vertex 1 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 7 7 0
+vertex 10 7 0
+vertex 10 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 7 7 0
+vertex 10 6 0
+vertex 7 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 12 7 0
+vertex 14 7 0
+vertex 14 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 12 7 0
+vertex 14 6 0
+vertex 12 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 15 7 0
+vertex 17 7 0
+vertex 17 6 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 15 7 0
+vertex 17 6 0
+vertex 15 6 0
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 0 0 2
+vertex 1 0 2
+vertex 1 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 0 0 2
+vertex 1 6 2
+vertex 0 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 4 0 2
+vertex 5 0 2
+vertex 5 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 4 0 2
+vertex 5 6 2
+vertex 4 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 6 0 2
+vertex 7 0 2
+vertex 7 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 6 0 2
+vertex 7 7 2
+vertex 6 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 10 0 2
+vertex 11 0 2
+vertex 11 1 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 10 0 2
+vertex 11 1 2
+vertex 10 1 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 14 0 2
+vertex 15 0 2
+vertex 15 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 14 0 2
+vertex 15 7 2
+vertex 14 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 9 1 2
+vertex 10 1 2
+vertex 10 2 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 9 1 2
+vertex 10 2 2
+vertex 9 2 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 8 2 2
+vertex 9 2 2
+vertex 9 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 8 2 2
+vertex 9 4 2
+vertex 8 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 1 3 2
+vertex 4 3 2
+vertex 4 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 1 3 2
+vertex 4 4 2
+vertex 1 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 7 3 2
+vertex 8 3 2
+vertex 8 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 7 3 2
+vertex 8 4 2
+vertex 7 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 9 3 2
+vertex 10 3 2
+vertex 10 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 9 3 2
+vertex 10 4 2
+vertex 9 4 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 10 4 2
+vertex 11 4 2
+vertex 11 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 10 4 2
+vertex 11 6 2
+vertex 10 6 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 1 6 2
+vertex 4 6 2
+vertex 4 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 1 6 2
+vertex 4 7 2
+vertex 1 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 7 6 2
+vertex 10 6 2
+vertex 10 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 7 6 2
+vertex 10 7 2
+vertex 7 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 12 6 2
+vertex 14 6 2
+vertex 14 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 12 6 2
+vertex 14 7 2
+vertex 12 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 15 6 2
+vertex 17 6 2
+vertex 17 7 2
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 15 6 2
+vertex 17 7 2
+vertex 15 7 2
+endloop
+endfacet
+endsolid model
+```
+
+`layers=` builds a structure instead of letters: layers from the ground up separated by `|`, rows by `/`, `#` is a block. Models over 4000 facets are refused.
 
 ## Endpoints
 
 | Path | Returns |
 |---|---|
-| `/api/banner` | Rounded card with a blurred gradient or screenshot background and the project name in front |
-| `/api/heading` | Transparent lettering for section titles |
-| `/api/stl` | ASCII STL of the project name or a block structure, for an ```` ```stl ```` block GitHub shows as a rotatable model |
+| `/api/banner` | The card, SVG or PNG |
+| `/api/heading` | Transparent lettering, SVG or PNG |
+| `/api/particles` | Animated transparent SVG |
+| `/api/stl` | ASCII STL, or a ready ```` ```stl ```` block with `format=markdown` |
 | `/api/options` | Themes, fonts and styles as JSON |
-| `/llms.txt` | The full reference for agents |
+| `/llms.txt` | Every parameter with examples, for agents |
 
-Themes: hologram, sunset, ocean, forest, grass, candy, ember, galaxy, mint, neon, peach, ice, mono. Styles: `3d`, `glow`, `flat`, `outline`. Fonts: pixel, silkscreen, bungee, poppins, lilita, righteous, mono, rubik.
+<details>
+<summary>Banner parameters</summary>
+
+| Parameter | Default | Notes |
+|---|---|---|
+| `title` | | Up to 40 characters, shrinks to fit. Optional with `bg` or `scene` |
+| `subtitle` | | One line, up to 90 characters |
+| `tag` | | Short pill like `API` or `< LIB >`, up to 24 characters |
+| `theme` | `hologram` | See the grid above |
+| `font` | `bungee` | pixel, silkscreen, bungee, poppins, lilita, righteous, mono, rubik |
+| `style` | `3d` | 3d, glow, flat, outline |
+| `colors`, `background` | theme | Hex lists without `#` |
+| `bg`, `blur` | | Screenshot URL behind the title, and its blur in px |
+| `scene` | | `mountains` or a file from `scenes/` |
+| `edge` | `round` | `round` or `soft` |
+| `animate` | `false` | Drifting background, SVG only |
+| `width`, `height` | 1000, 300 | 300-2000 and 120-800 |
+| `radius` | 8% of height | 0-400 |
+| `seed` | title | Another blob layout |
+| `format`, `scale` | svg, 2 | `png`, scaled 1-3 |
+
+</details>
+
+<details>
+<summary>Heading, particles and STL parameters</summary>
+
+| Endpoint | Parameters |
+|---|---|
+| heading | `text` (required, up to 60), `theme` (sunset), `font` (poppins), `style` (glow), `colors`, `size` (56, 16-200), `width` and `align` (left, center, right) for a fixed canvas |
+| particles | `kind` (petals, snow, stars, embers), `colors` or `theme`, `width` (300), `height` (130), `count` (28, 1-150), `seed` |
+| stl | `text` (A-Z, 0-9, space, `-` `.` `!`, up to 20), `depth` (2, 1-8), `layers`, `name`, `format=markdown` |
+
+Bad parameters come back as a red SVG with the reason and status 400.
+
+</details>
+
+## How a banner is drawn
+
+```mermaid
+flowchart LR
+    Q[GET /api/banner] --> P[params.js<br>validate]
+    P --> T[themes.js<br>resolveTheme]
+    P --> F[fonts.js<br>opentype.js glyph paths]
+    T --> B[backdrop.js, scenes.js<br>blobs, scene or bg]
+    F --> L[lettering.js<br>3d, glow, flat, outline]
+    B --> S[banner.js<br>SVG]
+    L --> S
+    S --> R{format}
+    R -- svg --> O1[image/svg+xml]
+    R -- png --> O2[resvg<br>image/png]
+```
+
+Responses are cached for a day in the browser and a week on the CDN.
 
 ## Run it
 
@@ -33,8 +1329,8 @@ npm install
 npm run dev
 ```
 
-Opens on `http://localhost:3000`. To deploy, import the repository on Vercel, no settings needed. `vercel.json` ships the fonts with the functions. The skill expects the service at `art.maximjsx.com`: add it under Domains in the Vercel project and point a `CNAME` for `art` to `cname.vercel-dns.com`.
+Opens the builder on `http://localhost:3000` (`PORT` changes it). To deploy, import the repository on Vercel, no settings needed: `vercel.json` ships `fonts/` and `scenes/` with the functions and maps `/llms.txt`. For a custom domain like `art.maximjsx.com`, add it under Domains and point a `CNAME` to `cname.vercel-dns.com`.
 
-## Fonts
-
-All fonts are from Google Fonts under the SIL Open Font License, see `fonts/licenses`.
+<div align="center">
+<sub>MIT License | fonts under the SIL Open Font License, see <a href="fonts/licenses">fonts/licenses</a> | by <a href="https://github.com/maximjsx">maximjsx</a></sub>
+</div>
