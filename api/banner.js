@@ -25,5 +25,6 @@ export default handle(async query => {
     animate: flag(query.animate),
     image: query.bg ? await fetchImage(query.bg) : undefined,
     seed: text(query.seed, 40, title),
+    grain: query.format !== 'png',
   });
 });
