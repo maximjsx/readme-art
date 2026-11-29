@@ -1,5 +1,7 @@
 import { FONTS } from '../lib/fonts.js';
 import { STYLES } from '../lib/lettering.js';
+import { KINDS } from '../lib/particles.js';
+import { sceneNames } from '../lib/scenes.js';
 import { THEMES } from '../lib/themes.js';
 
 const guide = base => `# readme-art
@@ -16,7 +18,7 @@ A rounded card with a blurred gradient background and the project name in front.
 
 | Parameter | Default | Notes |
 |---|---|---|
-| title | required | Project name, up to 40 characters. Shrinks to fit. |
+| title | | Project name, up to 40 characters. Shrinks to fit. Optional when bg or scene is set, for a banner without text. |
 | subtitle | | One line under the title, up to 90 characters. |
 | tag | | Small pill under the title, like "< LIB >", "API", "BETA". Up to 24 characters. |
 | theme | hologram | ${Object.keys(THEMES).join(', ')} |
@@ -24,11 +26,34 @@ A rounded card with a blurred gradient background and the project name in front.
 | style | 3d | ${Object.keys(STYLES).join(', ')} |
 | colors | theme | Text gradient as hex list without #, e.g. colors=ff5f6d,ffc371 |
 | background | theme | Background as hex list: first is the base, the rest are the blurred blobs |
-| bg | | https URL of a screenshot to use as blurred background instead of the blobs |
+| bg | | https URL of a PNG or JPG under 4 MB (screenshot or illustration) used as the background |
+| blur | 3.5% of height with bg, else 0 | Blur of the bg image or an image scene in px, 0 keeps it sharp |
+| scene | | A background illustration instead of the blobs: ${sceneNames().join(', ')}. Colors follow the theme |
+| edge | round | round (rounded corners and a thin border) or soft (edges fade out, no border) |
 | animate | false | true makes the background blobs drift slowly (SVG only) |
 | width, height | 1000, 300 | 300-2000 and 120-800 |
-| radius | 8% of height | Corner radius |
+| radius | 8% of height | Corner radius, 0-400 |
 | seed | title | Change it to get another blob arrangement |
+
+Banner without text, as a decorative strip (DesignGuide style):
+
+    ${base}/api/banner?scene=mountains&theme=sunset&edge=soft&height=260
+
+## Particles
+
+${base}/api/particles?kind=petals
+
+Transparent animated SVG of falling or twinkling particles (SVG only, PNG shows nothing). Float two of them left and right of a centered title:
+
+    <img align="left" width="30%" height="130" src="${base}/api/particles?kind=petals"><img align="right" width="30%" height="130" src="${base}/api/particles?kind=petals&seed=2">
+
+| Parameter | Default | Notes |
+|---|---|---|
+| kind | petals | ${Object.keys(KINDS).join(', ')} |
+| colors | per kind | Hex list without #, or theme=NAME for a theme's text colors |
+| width, height | 300, 130 | |
+| count | 28 | 1-150 |
+| seed | kind | Change it so the left and right images differ |
 
 ## Heading
 

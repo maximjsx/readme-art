@@ -1,5 +1,7 @@
 import { FONTS } from '../lib/fonts.js';
 import { STYLES } from '../lib/lettering.js';
+import { KINDS } from '../lib/particles.js';
+import { sceneNames } from '../lib/scenes.js';
 import { THEMES } from '../lib/themes.js';
 
 export default function options(request, response) {
@@ -9,5 +11,7 @@ export default function options(request, response) {
     themes: THEMES,
     fonts: Object.keys(FONTS),
     styles: Object.keys(STYLES),
+    scenes: sceneNames(),
+    particles: Object.keys(KINDS),
   }, null, 2));
 }
