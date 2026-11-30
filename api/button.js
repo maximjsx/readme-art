@@ -1,4 +1,4 @@
-import { ICONS, LOOKS, renderButton } from '../lib/button.js';
+import { EFFECTS, ICONS, LOOKS, renderButton } from '../lib/button.js';
 import { BadRequest, choice, colors, flag, number, text } from '../lib/params.js';
 import { handle } from '../lib/respond.js';
 import { THEMES, resolveTheme } from '../lib/themes.js';
@@ -17,6 +17,6 @@ export default handle(query => {
     accent: colors(query.color)?.[0] ?? theme.text[1] ?? theme.text[0],
     height: number(query.height, 64, 32, 160),
     radius: query.radius === undefined ? undefined : number(query.radius, 0, 0, 80),
-    animate: flag(query.animate),
+    effect: choice(query.effect, EFFECTS, flag(query.animate) ? 'shine' : 'none'),
   });
 });

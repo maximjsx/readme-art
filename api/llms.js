@@ -73,7 +73,7 @@ A pill in one accent color for download and link buttons, styled apart from the 
 | theme | hologram | Picks the accent and the dark base when color is not set |
 | height | 64 | 32-160 |
 | radius | pill | 0-80 for squarer corners |
-| animate | false | A light sweep every 4 s (SVG only) |
+| effect | none | Animation, SVG only: shine (a light sweep every 4 s), ring (light running around the border), pulse (a breathing glow). Use one, on the main button only. animate=true is the same as effect=shine |
 
 Two or three buttons in a row work as a call to action: Download (solid), Docs (dark), Discord (dark).
 

@@ -162,6 +162,13 @@ Keep a real heading around the image so the anchor still works:
 <a href="https://github.com/OWNER/REPO/releases/latest"><img height="56" src="https://art.maximjsx.com/api/button?text=Download&theme=hologram" alt="Download"></a>
 ```
 
+For the one button a visitor should not miss, `effect=ring` sends light around the border and `effect=pulse` lets a glow breathe (`effect=shine` is a sweep across). Keep it to one animated button per page:
+
+<p>
+  <img height="72" src="assets/button-ring.svg" alt="Install with effect=ring">
+  <img height="72" src="assets/button-pulse.svg" alt="Docs with effect=pulse">
+</p>
+
 ## 3D models
 
 GitHub shows an ```` ```stl ```` block as a model you can turn and zoom. `/api/stl?text=ART&format=markdown` builds one out of blocks and returns the whole block to paste. This is that response:
